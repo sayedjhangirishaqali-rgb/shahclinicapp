@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Shah Clinic & Medical Store
 
-## Getting Started
+Next.js 16 (App Router) app — clinic website + admin dashboard (demo/localStorage data) with Cloudinary images and MongoDB Atlas connection.
 
-First, run the development server:
+## Features
+
+- Public website: Home, About, Contact (appointment / medicine request form)
+- Medical store section with product list (prices in **PKR — Rs.**)
+- Admin dashboard: medicines, categories, customers, suppliers, patients, sales, purchases, patient charges, invoices & payments
+- Cloudinary CDN images (fallback to Unsplash if Cloudinary env is missing)
+- MongoDB Atlas connection helper (`/api/db-test`)
+
+## Local setup
+
+```bash
+npm install
+```
+
+`.env.example` ko copy karke `.env.local` banayein aur apni values bharein:
+
+```bash
+copy .env.example .env.local
+```
+
+Phir dev server chalayein:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Required | Purpose |
+|---|---|---|
+| `MONGODB_URI` | Yes | MongoDB Atlas connection string (database: `shahclinic`) |
+| `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | Yes (prod) | Cloudinary cloud name for `res.cloudinary.com` image URLs |
+| `CLOUDINARY_CLOUD_NAME` | Yes (upload) | Cloudinary cloud name for upload script |
+| `CLOUDINARY_API_KEY` | Yes (upload) | Cloudinary API key |
+| `CLOUDINARY_API_SECRET` | Yes (upload) | Cloudinary API secret |
+| `DASHBOARD_ADMIN_EMAIL` | Prod | Dashboard login email (default in code) |
+| `DASHBOARD_ADMIN_PASSWORD` | Prod | Dashboard login password (default in code) |
+| `DASHBOARD_AUTH_SECRET` | Prod | HMAC secret for auth cookie |
 
-## Learn More
+**Never commit `.env.local`** — it is gitignored.
 
-To learn more about Next.js, take a look at the following resources:
+## Cloudinary images
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Images are uploaded once via:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run upload:cloudinary
+```
+
+Public IDs live under `shah-clinic/` (hero, clinic, store, about, contact, 3 doctors). URLs are built in `app/components/site.js` via `cdnImage()`.
+
+## Scripts
+
+```bash
+npm run dev              # development server
+npm run lint             # eslint
+npm run build            # production build
+npm run start            # start production build
+npm run upload:cloudinary # upload essential images to Cloudinary
+```
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Push the repo to GitHub (`.env.local` never goes up).
+2. Import the repo at [vercel.com/new](https://vercel.com/new).
+3. In **Project → Settings → Environment Variables**, add all variables from `.env.example` (for Production + Preview).
+   - Use a **strong** `DASHBOARD_ADMIN_PASSWORD` and a long random `DASHBOARD_AUTH_SECRET`.
+4. MongoDB Atlas → **Network Access** must allow `0.0.0.0/0` (or Vercel IPs) so the deployed app can connect.
+5. Deploy. `vercel.json` sets the framework, install/build commands, and region `iad1`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> `upload:cloudinary` is a one-time local script — no need to run it on Vercel.
