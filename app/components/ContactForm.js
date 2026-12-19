@@ -183,7 +183,7 @@ export default function ContactForm() {
         {type === "appointment" ? "Request Appointment" : type === "medicine" ? "Send Medicine Request" : "Send Enquiry"}
       </button>
       <p className="mt-3 text-center text-[13px] text-slate-400">
-        Prefer to talk? <a href="tel:+919876543210" className="font-bold text-teal-700 hover:underline">Call {`+91 98765 43210`}</a> — we&rsquo;re happy to book for you.
+        Prefer to talk? <a href="tel:+923001234567" className="font-bold text-teal-700 hover:underline">Call {`+92 300 1234567`}</a> — we&rsquo;re happy to book for you.
       </p>
     </form>
   );

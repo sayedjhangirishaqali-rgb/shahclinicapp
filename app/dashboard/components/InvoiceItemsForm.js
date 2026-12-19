@@ -59,7 +59,7 @@ export default function InvoiceItemsForm({ items, setItems, medicines, mode }) {
               <input
                 type="number" min="0" step="any" value={it.price}
                 onChange={(e) => update(idx, { price: e.target.value })}
-                placeholder={isSale ? "Price ₹" : "Cost ₹"} aria-label={isSale ? "Sale price" : "Purchase rate"}
+                placeholder={isSale ? "Price Rs." : "Cost Rs."} aria-label={isSale ? "Sale price" : "Purchase rate"}
                 className={`${inputCls} text-center`}
               />
               <p className="hidden text-right font-extrabold text-slate-900 sm:block">{money(Number(it.qty || 0) * Number(it.price || 0))}</p>

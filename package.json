@@ -6,10 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "upload:cloudinary": "node --env-file=.env.local scripts/upload-cloudinary.mjs"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
+    "cloudinary": "^2.12.0",
     "joose": "^3.50.0",
     "mongoose": "^9.13.4",
     "next": "16.5.1",

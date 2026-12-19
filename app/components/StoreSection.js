@@ -28,7 +28,7 @@ export default function StoreSection() {
   const addToCart = (p) => {
     setCart((c) => ({ ...c, [p.id]: (c[p.id] || 0) + 1 }));
     setAdded(p.id);
-    toastSuccess("Added to basket", `${p.name} — ₹${p.price}`);
+    toastSuccess("Added to basket", `${p.name} — Rs. ${p.price}`);
     window.setTimeout(() => setAdded(null), 1400);
   };
 
@@ -46,7 +46,7 @@ export default function StoreSection() {
             </h2>
             <p className="mt-3 leading-relaxed text-teal-100/80">
               Fully-licensed pharmacy run by a registered pharmacist. Every strip is batch-checked, properly stored,
-              and billed with MRP — plus free home delivery within 3 km on orders above ₹499.
+              and billed with MRP — plus free home delivery within 3 km on orders above Rs. 499.
             </p>
           </div>
           <div className="flex items-center gap-3 rounded-2xl bg-white/10 px-5 py-4 ring-1 ring-white/15">
@@ -130,8 +130,8 @@ export default function StoreSection() {
                   <p className="mt-0.5 text-xs font-semibold uppercase tracking-wide text-slate-400">{p.category}</p>
                   <div className="mt-auto flex items-end justify-between pt-4">
                     <p>
-                      <span className="text-xl font-extrabold text-teal-700">₹{p.price}</span>{" "}
-                      <span className="text-sm text-slate-400 line-through">₹{p.mrp}</span>
+                      <span className="text-xl font-extrabold text-teal-700">Rs. {p.price}</span>{" "}
+                      <span className="text-sm text-slate-400 line-through">Rs. {p.mrp}</span>
                     </p>
                     <button
                       type="button"
@@ -159,8 +159,8 @@ export default function StoreSection() {
 
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-dashed border-slate-200 pt-5 text-sm font-medium text-slate-600">
             <span className="flex items-center gap-2"><Icon name="shield" className="h-4 w-4 text-teal-600" /> Batch-verified expiry</span>
-            <span className="flex items-center gap-2"><Icon name="truck" className="h-4 w-4 text-teal-600" /> Free delivery above ₹499 (3 km)</span>
-            <span className="flex items-center gap-2"><Icon name="check" className="h-4 w-4 text-teal-600" /> GST bill on every order</span>
+            <span className="flex items-center gap-2"><Icon name="truck" className="h-4 w-4 text-teal-600" /> Free delivery above Rs. 499 (3 km)</span>
+            <span className="flex items-center gap-2"><Icon name="check" className="h-4 w-4 text-teal-600" /> Proper bill on every order</span>
           </div>
         </div>
       </div>

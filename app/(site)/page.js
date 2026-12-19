@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Icon from "../components/Icons";
 import StoreSection from "../components/StoreSection";
-import { clinicServices, doctors, site, testimonials } from "../components/site";
+import { clinicImages, clinicServices, doctors, site, testimonials } from "../components/site";
 
 export const metadata = {
   title: "Shah Clinic & Medical Store — Trusted Family Healthcare",
@@ -20,7 +20,7 @@ const stats = [
 const whyUs = [
   { icon: "shield", title: "Honest, no unnecessary tests", desc: "We treat only what is needed — and explain every medicine in simple language." },
   { icon: "pill", title: "Clinic + store, one stop", desc: "Consult the doctor, fill your prescription next door in minutes. No running around town." },
-  { icon: "truck", title: "Home delivery of medicines", desc: "Free delivery within 3 km on orders above ₹499 — especially helpful for elders and chronic patients." },
+  { icon: "truck", title: "Home delivery of medicines", desc: "Free delivery within 3 km on orders above Rs. 499 — especially helpful for elders and chronic patients." },
   { icon: "users", title: "Family care for all ages", desc: "From infants to grandparents, one trusted clinic that knows your family's complete health history." },
 ];
 
@@ -80,7 +80,7 @@ export default function Home() {
           <div className="relative">
             <div className="relative overflow-hidden rounded-[2rem] shadow-2xl shadow-teal-950/40 ring-4 ring-white/20">
               <Image
-                src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?q=80&w=1400&auto=format&fit=crop"
+                src={clinicImages.hero}
                 alt="Doctor consulting a patient at Shah Clinic"
                 width={1200}
                 height={900}
@@ -104,7 +104,7 @@ export default function Home() {
               </span>
               <div className="leading-tight">
                 <p className="text-sm font-extrabold">Free medicine delivery</p>
-                <p className="text-xs font-medium text-slate-500">above ₹499 · within 3 km</p>
+                <p className="text-xs font-medium text-slate-500">above Rs. 499 · within 3 km</p>
               </div>
             </div>
           </div>
@@ -137,7 +137,7 @@ export default function Home() {
           <article className="group relative overflow-hidden rounded-[2rem] bg-white shadow-xl shadow-slate-200/70 ring-1 ring-slate-100">
             <div className="relative h-60 overflow-hidden">
               <Image
-                src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1400&auto=format&fit=crop"
+                src={clinicImages.clinic}
                 alt="Doctor reviewing reports on a tablet"
                 width={1200}
                 height={700}
@@ -173,7 +173,7 @@ export default function Home() {
           <article className="group relative overflow-hidden rounded-[2rem] bg-white shadow-xl shadow-slate-200/70 ring-1 ring-slate-100">
             <div className="relative h-60 overflow-hidden">
               <Image
-                src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?q=80&w=1400&auto=format&fit=crop"
+                src={clinicImages.store}
                 alt="Medical store shelves with medicines"
                 width={1200}
                 height={700}
@@ -190,7 +190,7 @@ export default function Home() {
                 cold-chain storage and bills on every purchase.
               </p>
               <ul className="mt-5 grid gap-2.5 text-[15px] font-medium text-slate-700 sm:grid-cols-2">
-                {["Registered pharmacist", "Expiry-checked stock", "Free home delivery ₹499+", "Upload prescription on WhatsApp"].map((t) => (
+                {["Registered pharmacist", "Expiry-checked stock", "Free home delivery Rs. 499+", "Upload prescription on WhatsApp"].map((t) => (
                   <li key={t} className="flex items-center gap-2">
                     <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-700">
                       <Icon name="check" className="h-3 w-3" />

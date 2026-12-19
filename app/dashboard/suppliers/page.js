@@ -166,7 +166,7 @@ export default function SuppliersPage() {
                 <input value={modal.phone} onChange={(e) => setModal({ ...modal, phone: e.target.value })} placeholder="98XXX XXXXX" className={inputCls} />
               </Field>
               <Field label="Email" span>
-                <input type="email" value={modal.email} onChange={(e) => setModal({ ...modal, email: e.target.value })} placeholder="orders@supplier.in" className={inputCls} />
+                <input type="email" value={modal.email} onChange={(e) => setModal({ ...modal, email: e.target.value })} placeholder="orders@supplier.pk" className={inputCls} />
               </Field>
               <Field label="Address" span>
                 <input value={modal.address} onChange={(e) => setModal({ ...modal, address: e.target.value })} placeholder="Godown / office address" className={inputCls} />

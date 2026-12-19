@@ -231,10 +231,10 @@ export default function SalesPage() {
             </div>
 
             <div className="mt-5 grid gap-4 sm:grid-cols-3">
-              <Field label="Discount (₹)">
+              <Field label="Discount (Rs.)">
                 <input type="number" min="0" step="any" value={form.discount} onChange={(e) => setF("discount", e.target.value)} placeholder="0" className={inputCls} />
               </Field>
-              <Field label="Paid Now (₹)">
+              <Field label="Paid Now (Rs.)">
                 <input type="number" min="0" step="any" value={form.paidNow} onChange={(e) => setF("paidNow", e.target.value)} placeholder="Leave 0 for full unpaid bill" className={inputCls} />
               </Field>
               <Field label="Payment Method">

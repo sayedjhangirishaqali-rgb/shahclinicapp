@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "../../components/ContactForm";
 import Icon from "../../components/Icons";
-import { site } from "../../components/site";
+import { clinicImages, site } from "../../components/site";
 
 export const metadata = {
   title: "Contact Us",
@@ -48,7 +48,7 @@ const faqs = [
   },
   {
     q: "Can I order medicines without visiting the store?",
-    a: "Yes. Call or message us your medicine list. Prescription medicines need a valid prescription (photo on WhatsApp is fine). Orders above ₹499 are delivered free within 3 km.",
+    a: "Yes. Call or message us your medicine list. Prescription medicines need a valid prescription (photo on WhatsApp is fine). Orders above Rs. 499 are delivered free within 3 km.",
   },
   {
     q: "How do I get my lab reports?",
@@ -162,7 +162,7 @@ export default function Contact() {
             <div className="overflow-hidden rounded-[2rem] bg-white shadow-lg shadow-slate-200/70 ring-1 ring-slate-100">
               <div className="relative h-44">
                 <Image
-                  src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?q=80&w=1200&auto=format&fit=crop"
+                  src={clinicImages.contact}
                   alt="Medicines at Shah Medical Store"
                   width={1200}
                   height={500}

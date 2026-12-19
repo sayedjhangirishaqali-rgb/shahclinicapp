@@ -175,10 +175,10 @@ export default function MedicinesPage() {
               <Field label="Expiry (YYYY-MM)">
                 <input value={modal.expiry} onChange={(e) => setModal({ ...modal, expiry: e.target.value })} placeholder="2027-08" className={inputCls} />
               </Field>
-              <Field label="Sale Price (₹) *">
+              <Field label="Sale Price (Rs.) *">
                 <input type="number" min="0" step="any" value={modal.price} onChange={(e) => setModal({ ...modal, price: e.target.value })} placeholder="0" className={inputCls} />
               </Field>
-              <Field label="Purchase Cost (₹)">
+              <Field label="Purchase Cost (Rs.)">
                 <input type="number" min="0" step="any" value={modal.cost} onChange={(e) => setModal({ ...modal, cost: e.target.value })} placeholder="0" className={inputCls} />
               </Field>
               <Field label="Quantity in Stock *">

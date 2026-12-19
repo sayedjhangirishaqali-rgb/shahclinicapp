@@ -7,7 +7,7 @@ import { toastSuccess } from "../../components/swal";
 import { formatDate, money, useStore } from "./store";
 import { Field, FormErr, Modal, PrimaryBtn, inputCls } from "./ui";
 
-export const paymentMethods = ["Cash", "UPI", "Card", "Bank Transfer"];
+export const paymentMethods = ["Cash", "JazzCash", "Easypaisa", "Card", "Bank Transfer"];
 export const todayISO = () => new Date().toISOString().split("T")[0];
 
 /* ---------------- Record Payment (pay an unpaid bill later) ---------------- */

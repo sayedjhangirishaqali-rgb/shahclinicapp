@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Icon from "../../components/Icons";
-import { doctors, site } from "../../components/site";
+import { clinicImages, doctors, site } from "../../components/site";
 
 export const metadata = {
   title: "About Us",
@@ -63,7 +63,7 @@ export default function About() {
           <div className="relative">
             <div className="overflow-hidden rounded-[2rem] shadow-2xl shadow-teal-900/15">
               <Image
-                src="https://images.unsplash.com/photo-1584515933487-779824d29309?q=80&w=1400&auto=format&fit=crop"
+                src={clinicImages.about}
                 alt="Doctor speaking with a patient at Shah Clinic"
                 width={1200}
                 height={900}

@@ -9,13 +9,13 @@ const clone = (o) => JSON.parse(JSON.stringify(o));
 const pad = (n, w = 3) => String(n).padStart(w, "0");
 
 export const money = (n = 0) =>
-  "₹" + Number(n || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+  "Rs." + Number(n || 0).toLocaleString("en-PK", { maximumFractionDigits: 2 });
 
 export function formatDate(iso) {
   if (!iso) return "—";
   const d = new Date(iso + "T00:00:00");
   if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+  return d.toLocaleDateString("en-PK", { day: "2-digit", month: "short", year: "numeric" });
 }
 
 export const calcStatus = (total, paid) => {
@@ -51,24 +51,24 @@ const seedData = {
     { id: "MED-014", name: "ORS Electrolyte (6 sachets)", categoryId: "CAT-001", sku: "SH-MED-014", price: 95, cost: 62, quantity: 7, detail: "Oral rehydration salts for diarrhoea & dehydration. WHO formula.", expiry: "2026-11" },
   ],
   customers: [
-    { id: "CUS-001", name: "Ahmed Raza", email: "ahmed.raza@gmail.com", phone: "98220 11111", address: "House 14, Masjid Street" },
-    { id: "CUS-002", name: "Fatima Sheikh", email: "fatima.sheikh@gmail.com", phone: "98220 22222", address: "Flat 3B, Green View Apartments" },
-    { id: "CUS-003", name: "Rajesh Kumar", email: "rajesh.kumar@yahoo.in", phone: "98220 33333", address: "22, Station Road" },
-    { id: "CUS-004", name: "Maryam Noor", email: "maryam.noor@gmail.com", phone: "98220 44444", address: "8, College Road" },
-    { id: "CUS-005", name: "Walk-in Customer", email: "—", phone: "98220 55555", address: "Main Market Road" },
+    { id: "CUS-001", name: "Ahmed Raza", email: "ahmed.raza@gmail.com", phone: "0300 1111111", address: "House 14, Masjid Street" },
+    { id: "CUS-002", name: "Fatima Sheikh", email: "fatima.sheikh@gmail.com", phone: "0300 2222222", address: "Flat 3B, Green View Apartments" },
+    { id: "CUS-003", name: "Rajesh Kumar", email: "rajesh.kumar@yahoo.com", phone: "0300 3333333", address: "22, Station Road" },
+    { id: "CUS-004", name: "Maryam Noor", email: "maryam.noor@gmail.com", phone: "0300 4444444", address: "8, College Road" },
+    { id: "CUS-005", name: "Walk-in Customer", email: "—", phone: "0300 5555555", address: "Main Market Road" },
   ],
   suppliers: [
-    { id: "SUP-001", name: "MediSupply Distributors", email: "contact@medisupply.in", phone: "91234 56789", company: "MediSupply Pvt Ltd", address: "Industrial Area, Phase II" },
-    { id: "SUP-002", name: "PharmaCare Wholesale", email: "orders@pharmacare.in", phone: "91234 56790", company: "PharmaCare Traders", address: "Wholesale Market, Godown 7" },
-    { id: "SUP-003", name: "HealthFirst Trading Co.", email: "sales@healthfirst.in", phone: "91234 56791", company: "HealthFirst Trading", address: "Medical Complex, Shop 12" },
+    { id: "SUP-001", name: "MediSupply Distributors", email: "contact@medisupply.pk", phone: "0321 5678901", company: "MediSupply (Pvt) Ltd", address: "Industrial Area, Phase II" },
+    { id: "SUP-002", name: "PharmaCare Wholesale", email: "orders@pharmacare.pk", phone: "0321 5678902", company: "PharmaCare Traders", address: "Wholesale Market, Godown 7" },
+    { id: "SUP-003", name: "HealthFirst Trading Co.", email: "sales@healthfirst.pk", phone: "0321 5678903", company: "HealthFirst Trading", address: "Medical Complex, Shop 12" },
   ],
   patients: [
-    { id: "PAT-001", name: "Fatima Sheikh", phone: "98220 22222", age: "34", gender: "Female", doctor: "Dr. A. Rahman Shah", date: "2026-12-09", time: "10:00 AM", reason: "Fever & cough since 2 days", fee: 300, status: "Arrived" },
-    { id: "PAT-002", name: "Ali Hassan", phone: "98111 10001", age: "8", gender: "Male", doctor: "Dr. Sara Khan", date: "2026-12-09", time: "11:30 AM", reason: "Vaccination due — DPT booster", fee: 200, status: "Booked" },
-    { id: "PAT-003", name: "Ahmed Raza", phone: "98220 11111", age: "52", gender: "Male", doctor: "Dr. Imran Sheikh", date: "2026-12-09", time: "4:00 PM", reason: "Diabetes review, HbA1c report discussion", fee: 500, status: "Booked" },
-    { id: "PAT-006", name: "Hira Tariq", phone: "98111 10006", age: "29", gender: "Female", doctor: "Dr. A. Rahman Shah", date: "2026-12-09", time: "6:30 PM", reason: "BP check & headache", fee: 300, status: "Booked" },
-    { id: "PAT-004", name: "Zainab Bano", phone: "98111 10004", age: "27", gender: "Female", doctor: "Dr. Sara Khan", date: "2026-12-10", time: "9:30 AM", reason: "General health checkup", fee: 300, status: "Booked" },
-    { id: "PAT-005", name: "Salman Khan", phone: "98111 10005", age: "45", gender: "Male", doctor: "Dr. Imran Sheikh", date: "2026-12-08", time: "5:00 PM", reason: "Back pain, follow-up visit", fee: 400, status: "Done" },
+    { id: "PAT-001", name: "Fatima Sheikh", phone: "0300 2222222", age: "34", gender: "Female", doctor: "Dr. A. Rahman Shah", date: "2026-12-09", time: "10:00 AM", reason: "Fever & cough since 2 days", fee: 300, status: "Arrived" },
+    { id: "PAT-002", name: "Ali Hassan", phone: "0300 1000001", age: "8", gender: "Male", doctor: "Dr. Sara Khan", date: "2026-12-09", time: "11:30 AM", reason: "Vaccination due — DPT booster", fee: 200, status: "Booked" },
+    { id: "PAT-003", name: "Ahmed Raza", phone: "0300 1111111", age: "52", gender: "Male", doctor: "Dr. Imran Sheikh", date: "2026-12-09", time: "4:00 PM", reason: "Diabetes review, HbA1c report discussion", fee: 500, status: "Booked" },
+    { id: "PAT-006", name: "Hira Tariq", phone: "0300 1000006", age: "29", gender: "Female", doctor: "Dr. A. Rahman Shah", date: "2026-12-09", time: "6:30 PM", reason: "BP check & headache", fee: 300, status: "Booked" },
+    { id: "PAT-004", name: "Zainab Bano", phone: "0300 1000004", age: "27", gender: "Female", doctor: "Dr. Sara Khan", date: "2026-12-10", time: "9:30 AM", reason: "General health checkup", fee: 300, status: "Booked" },
+    { id: "PAT-005", name: "Salman Khan", phone: "0300 1000005", age: "45", gender: "Male", doctor: "Dr. Imran Sheikh", date: "2026-12-08", time: "5:00 PM", reason: "Back pain, follow-up visit", fee: 400, status: "Done" },
   ],
   sales: [
     {
@@ -86,8 +86,8 @@ const seedData = {
         { medicineId: "MED-008", name: "Baby Diapers — Medium (42 pc)", qty: 1, price: 499 },
         { medicineId: "MED-006", name: "Multivitamin Daily (30 tabs)", qty: 1, price: 299 },
       ],
-      subtotal: 798, discount: 0, total: 798, paid: 300, due: 498, status: "Partial", method: "UPI", note: "Balance in 2 days",
-      payments: [{ amount: 300, date: "2026-12-09", method: "UPI" }],
+      subtotal: 798, discount: 0, total: 798, paid: 300, due: 498, status: "Partial", method: "JazzCash", note: "Balance in 2 days",
+      payments: [{ amount: 300, date: "2026-12-09", method: "JazzCash" }],
     },
     {
       id: "SA-1003", customerId: "CUS-003", customerName: "Rajesh Kumar", date: "2026-12-07",
@@ -144,8 +144,8 @@ const seedData = {
     {
       id: "PC-1003", patientId: "PAT-002", patientName: "Ali Hassan", date: "2026-12-09",
       service: "Vaccination — DPT Booster", doctor: "Dr. Sara Khan",
-      amount: 200, paid: 200, due: 0, status: "Paid", method: "UPI", note: "",
-      payments: [{ amount: 200, date: "2026-12-09", method: "UPI" }],
+      amount: 200, paid: 200, due: 0, status: "Paid", method: "JazzCash", note: "",
+      payments: [{ amount: 200, date: "2026-12-09", method: "JazzCash" }],
     },
     {
       id: "PC-1004", patientId: "PAT-005", patientName: "Salman Khan", date: "2026-12-08",

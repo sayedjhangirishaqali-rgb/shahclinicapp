@@ -251,10 +251,10 @@ export default function PatientChargesPage() {
                   ))}
                 </select>
               </Field>
-              <Field label="Charge Amount (₹) *">
+              <Field label="Charge Amount (Rs.) *">
                 <input type="number" min="0" step="any" value={form.amount} onChange={(e) => setF("amount", e.target.value)} placeholder="300" className={inputCls} />
               </Field>
-              <Field label="Paid Now (₹)">
+              <Field label="Paid Now (Rs.)">
                 <input type="number" min="0" step="any" value={form.paidNow} onChange={(e) => setF("paidNow", e.target.value)} placeholder="Leave 0 for unpaid bill" className={inputCls} />
               </Field>
               <Field label="Payment Method">

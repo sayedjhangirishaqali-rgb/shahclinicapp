@@ -147,7 +147,7 @@ export default function DashboardShell({ children }) {
         {totalDue > 0 && (
           <div className="mb-3 rounded-2xl bg-white/[0.07] px-4 py-3 ring-1 ring-white/10">
             <p className="text-[11px] font-extrabold uppercase tracking-wide text-teal-300">Total outstanding dues</p>
-            <p className="mt-0.5 text-lg font-extrabold text-white">₹{totalDue.toLocaleString("en-IN")}</p>
+            <p className="mt-0.5 text-lg font-extrabold text-white">Rs. {totalDue.toLocaleString("en-PK")}</p>
             <p className="text-xs text-teal-100/70">Unpaid bills across sales, purchases &amp; patient charges</p>
           </div>
         )}

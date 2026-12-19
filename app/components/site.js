@@ -1,14 +1,48 @@
+const CLOUDINARY_CLOUD = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || "";
+
+// Builds a Cloudinary delivery URL. Falls back to the original Unsplash URL when
+// the Cloudinary cloud name is not configured yet.
+export const cdnImage = (publicId, fallback, opts = "f_auto,q_auto,w_1400,c_fill") =>
+  CLOUDINARY_CLOUD
+    ? `https://res.cloudinary.com/${CLOUDINARY_CLOUD}/image/upload/${opts}/${publicId}`
+    : fallback;
+
+/** Shared clinic / store photos (all essential visuals in one place). */
+export const clinicImages = {
+  hero: cdnImage(
+    "shah-clinic/hero-consultation",
+    "https://images.unsplash.com/photo-1666214280557-f1b5022eb634?q=80&w=1400&auto=format&fit=crop"
+  ),
+  clinic: cdnImage(
+    "shah-clinic/clinic-doctor",
+    "https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1400&auto=format&fit=crop"
+  ),
+  store: cdnImage(
+    "shah-clinic/medical-store",
+    "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?q=80&w=1400&auto=format&fit=crop"
+  ),
+  about: cdnImage(
+    "shah-clinic/about-story",
+    "https://images.unsplash.com/photo-1584515933487-779824d29309?q=80&w=1400&auto=format&fit=crop"
+  ),
+  contact: cdnImage(
+    "shah-clinic/contact-medicines",
+    "https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?q=80&w=1200&auto=format&fit=crop",
+    "f_auto,q_auto,w_1200,c_fill"
+  ),
+};
+
 export const site = {
   name: "Shah Clinic",
   storeName: "Shah Medical Store",
   tagline: "Clinic & Medical Store",
-  phone: "+91 98765 43210",
-  phoneHref: "tel:+919876543210",
-  emergency: "+91 98765 43210",
-  email: "care@shahclinic.in",
-  emailHref: "mailto:care@shahclinic.in",
+  phone: "+92 300 1234567",
+  phoneHref: "tel:+923001234567",
+  emergency: "+92 300 1234567",
+  email: "care@shahclinic.pk",
+  emailHref: "mailto:care@shahclinic.pk",
   address: "12, Main Market Road, Near City Chowk",
-  city: "Your City, 110001",
+  city: "Your City, Pakistan",
   hours: [
     { days: "Monday — Saturday", time: "9:00 AM – 9:00 PM" },
     { days: "Sunday", time: "10:00 AM – 2:00 PM" },
@@ -102,21 +136,33 @@ export const doctors = [
     name: "Dr. A. Rahman Shah",
     role: "Founder · General Physician",
     exp: "25+ years experience",
-    img: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=800&auto=format&fit=crop",
+    img: cdnImage(
+      "shah-clinic/doctor-rahman-shah",
+      "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=800&auto=format&fit=crop",
+      "f_auto,q_auto,w_400,h_400,c_fill,g_face"
+    ),
     desc: "MBBS, MD (Medicine). Known for patient-first advice and clear, honest treatment plans.",
   },
   {
     name: "Dr. Sara Khan",
     role: "Pediatrics & Child Health",
     exp: "12+ years experience",
-    img: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=800&auto=format&fit=crop",
+    img: cdnImage(
+      "shah-clinic/doctor-sara-khan",
+      "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=800&auto=format&fit=crop",
+      "f_auto,q_auto,w_400,h_400,c_fill,g_face"
+    ),
     desc: "MBBS, MD (Pediatrics). Gentle with children, thorough with parents — every worry answered patiently.",
   },
   {
     name: "Dr. Imran Sheikh",
     role: "Diabetes & Lifestyle Care",
     exp: "15+ years experience",
-    img: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=800&auto=format&fit=crop",
+    img: cdnImage(
+      "shah-clinic/doctor-imran-sheikh",
+      "https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=800&auto=format&fit=crop",
+      "f_auto,q_auto,w_400,h_400,c_fill,g_face"
+    ),
     desc: "MBBS, MD. Special interest in diabetes, BP and thyroid care with practical diet guidance.",
   },
 ];

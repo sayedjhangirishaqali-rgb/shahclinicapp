@@ -240,7 +240,7 @@ export default function PatientsPage() {
                   </select>
                 </Field>
               </div>
-              <Field label="Consultation Charges (₹) *">
+              <Field label="Consultation Charges (Rs.) *">
                 <input type="number" min="0" step="any" value={modal.fee} onChange={(e) => setModal({ ...modal, fee: e.target.value })} placeholder="300" className={inputCls} />
               </Field>
               <Field label="Status">
