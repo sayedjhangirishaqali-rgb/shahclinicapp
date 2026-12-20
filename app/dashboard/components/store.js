@@ -250,6 +250,32 @@ export function StoreProvider({ children }) {
   const deleteMedicine = (id) =>
     setData((prev) => ({ ...prev, medicines: prev.medicines.filter((m) => m.id !== id) }));
 
+  /** Bulk add medicines at once — skips rows that duplicate an existing SKU. */
+  const addMedicines = (rows = []) =>
+    setData((prev) => {
+      let nextN = prev.counters.medicine;
+      const existingSkus = new Set(prev.medicines.map((m) => (m.sku || "").toLowerCase()));
+      const added = [];
+      for (const form of rows) {
+        const sku = (form.sku || "").trim();
+        if (sku && existingSkus.has(sku.toLowerCase())) continue;
+        nextN += 1;
+        const rec = {
+          ...form,
+          id: `MED-${pad(nextN)}`,
+          sku: sku || `SH-MED-${pad(nextN, 3)}`,
+        };
+        existingSkus.add(rec.sku.toLowerCase());
+        added.push(rec);
+      }
+      if (added.length === 0) return prev;
+      return {
+        ...prev,
+        counters: { ...prev.counters, medicine: nextN },
+        medicines: [...prev.medicines, ...added],
+      };
+    });
+
   const saveCustomer = (form) =>
     setData((prev) => {
       if (form.id) return { ...prev, customers: prev.customers.map((c) => (c.id === form.id ? { ...c, ...form } : c)) };
@@ -409,6 +435,7 @@ export function StoreProvider({ children }) {
         saveCategory,
         deleteCategory,
         saveMedicine,
+        addMedicines,
         deleteMedicine,
         saveCustomer,
         deleteCustomer,

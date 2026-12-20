@@ -95,3 +95,50 @@ export async function exportMedicinesExcel(rows, { categoryName = () => "" } = {
   XLSX.utils.book_append_sheet(wb, ws, "Products");
   XLSX.writeFile(wb, `shah-clinic-products-${stamp()}.xlsx`);
 }
+
+/** Normalise a header cell so various Excel labels map to our known keys. */
+const normKey = (k) =>
+  String(k || "")
+    .toLowerCase()
+    .replace(/[.()]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+/** Map a row object from an uploaded Excel sheet to our medicine fields. */
+const pickField = (row, names) => {
+  const keys = Object.keys(row);
+  for (const n of names) {
+    const hit = keys.find((k) => normKey(k) === normKey(n));
+    if (hit && row[hit] !== undefined && row[hit] !== null && String(row[hit]).trim() !== "") return row[hit];
+  }
+  return "";
+};
+
+/**
+ * Reads an uploaded Excel file and returns an array of raw row objects.
+ * Accepts the first worksheet and normalises blank rows away.
+ */
+export async function parseMedicinesExcel(file) {
+  const XLSX = await import("xlsx");
+  const buf = await file.arrayBuffer();
+  const wb = XLSX.read(buf, { type: "array" });
+  const sheet = wb.Sheets[wb.SheetNames[0]];
+  if (!sheet) throw new Error("Excel file has no worksheet.");
+
+  const raw = XLSX.utils.sheet_to_json(sheet, { defval: "" });
+  const rows = raw
+    .map((r) => ({
+      name: String(pickField(r, ["Medicine", "Medicine Name", "Name", "Product", "Product Name"])).trim(),
+      categoryId: String(pickField(r, ["Category ID", "CategoryId"])).trim(),
+      category: String(pickField(r, ["Category", "Category Name"])).trim(),
+      sku: String(pickField(r, ["SKU", "Code"])).trim(),
+      price: Number(pickField(r, ["Price (Rs.)", "Price", "Sale Price", "Sale Price (Rs.)", "MRP"])) || 0,
+      cost: Number(pickField(r, ["Cost (Rs.)", "Cost", "Purchase Cost", "Purchase Cost (Rs.)"])) || 0,
+      quantity: Number(pickField(r, ["Quantity", "Qty", "Stock", "Stock Quantity"])) || 0,
+      expiry: String(pickField(r, ["Expiry", "Expiry Date", "Exp"] )).trim() || "—",
+      detail: String(pickField(r, ["Detail", "Description", "Details", "Dosage"])).trim(),
+    }))
+    .filter((r) => r.name || r.sku || r.categoryId || r.category);
+
+  return rows;
+}

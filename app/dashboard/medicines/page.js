@@ -1,21 +1,22 @@
 "use client";
 "use no memo";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Icon from "../../components/Icons";
-import { confirmDelete, toastSuccess } from "../../components/swal";
+import { confirmDelete, showError, toastSuccess } from "../../components/swal";
 import { categoryById, money, useStore } from "../components/store";
-import { exportMedicinesExcel, exportMedicinesPdf } from "../components/exports";
+import { exportMedicinesExcel, exportMedicinesPdf, parseMedicinesExcel } from "../components/exports";
 import { EmptyState, Field, FormErr, GhostBtn, IconAction, Modal, PageHeader, PrimaryBtn, SearchBar, inputCls, tdCls, thCls } from "../components/ui";
 
 const blank = { id: "", name: "", categoryId: "", sku: "", price: "", cost: "", quantity: "", detail: "", expiry: "" };
 
 export default function MedicinesPage() {
-  const { data, saveMedicine, deleteMedicine } = useStore();
+  const { data, saveMedicine, addMedicines, deleteMedicine } = useStore();
   const [query, setQuery] = useState("");
   const [catFilter, setCatFilter] = useState("All");
   const [modal, setModal] = useState(null);
   const [err, setErr] = useState("");
+  const fileRef = useRef(null);
 
   const filtered = data.medicines.filter((m) => {
     const cat = categoryById(data, m.categoryId);
@@ -82,6 +83,46 @@ export default function MedicinesPage() {
     toastSuccess("Excel generated", `${filtered.length} product(s) exported to Excel.`);
   };
 
+  const pickImportFile = () => fileRef.current?.click();
+
+  const handleImportFile = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = ""; // allow re-selecting the same file
+    if (!file) return;
+    try {
+      const rows = await parseMedicinesExcel(file);
+      if (rows.length === 0) {
+        return showError("Nothing to import", "The Excel sheet has no medicine rows. Use the exported template columns (Medicine, Category, SKU, Price, Cost, Quantity, Expiry, Detail).");
+      }
+
+      // Map category name (or ID) to an existing categoryId; fall back to first category.
+      const byName = new Map(data.categories.map((c) => [c.name.toLowerCase(), c.id]));
+      const byId = new Set(data.categories.map((c) => c.id));
+      const fallbackCat = data.categories[0]?.id || "";
+
+      const prepared = rows.map((r) => {
+        let categoryId = "";
+        if (r.categoryId && byId.has(r.categoryId)) categoryId = r.categoryId;
+        else if (r.category && byName.has(r.category.toLowerCase())) categoryId = byName.get(r.category.toLowerCase());
+        return {
+          name: r.name || r.sku || "Imported Medicine",
+          categoryId: categoryId || fallbackCat,
+          sku: r.sku,
+          price: r.price,
+          cost: r.cost,
+          quantity: r.quantity,
+          expiry: r.expiry,
+          detail: r.detail,
+        };
+      });
+
+      addMedicines(prepared);
+      toastSuccess("Excel imported", `${prepared.length} row(s) processed — new medicines added to the list (duplicate SKUs skipped).`);
+    } catch (err2) {
+      showError("Import failed", err2?.message || "Could not read this Excel file. Please upload a valid .xlsx or .xls file.");
+    }
+  };
+
   return (
     <div>
       <PageHeader title="Medicines" subtitle="Store inventory — name, category ID, SKU, sale price, stock quantity and full detail for every medicine.">
@@ -91,6 +132,17 @@ export default function MedicinesPage() {
         <GhostBtn onClick={downloadExcel}>
           <Icon name="chart" className="h-4 w-4" /> Generate Excel
         </GhostBtn>
+        <GhostBtn onClick={pickImportFile}>
+          <Icon name="truck" className="h-4 w-4" /> Import Excel
+        </GhostBtn>
+        <input
+          ref={fileRef}
+          type="file"
+          accept=".xlsx,.xls,.csv"
+          onChange={handleImportFile}
+          className="hidden"
+          aria-label="Import medicines from Excel"
+        />
         <PrimaryBtn onClick={openAdd}>
           <Icon name="plus" className="h-4 w-4" /> Add Medicine
         </PrimaryBtn>
