@@ -5,6 +5,7 @@ import { useState } from "react";
 import Icon from "../../components/Icons";
 import { confirmDelete, toastSuccess } from "../../components/swal";
 import { categoryById, money, useStore } from "../components/store";
+import { exportMedicinesExcel, exportMedicinesPdf } from "../components/exports";
 import { EmptyState, Field, FormErr, GhostBtn, IconAction, Modal, PageHeader, PrimaryBtn, SearchBar, inputCls, tdCls, thCls } from "../components/ui";
 
 const blank = { id: "", name: "", categoryId: "", sku: "", price: "", cost: "", quantity: "", detail: "", expiry: "" };
@@ -67,9 +68,29 @@ export default function MedicinesPage() {
     }
   };
 
+  const exportOpts = { categoryName: (m) => (categoryById(data, m.categoryId) || {}).name || "" };
+
+  const downloadPdf = async () => {
+    if (filtered.length === 0) return toastSuccess("Nothing to export", "No products match the current filter.");
+    await exportMedicinesPdf(filtered, exportOpts);
+    toastSuccess("PDF generated", `${filtered.length} product(s) exported to PDF.`);
+  };
+
+  const downloadExcel = async () => {
+    if (filtered.length === 0) return toastSuccess("Nothing to export", "No products match the current filter.");
+    await exportMedicinesExcel(filtered, exportOpts);
+    toastSuccess("Excel generated", `${filtered.length} product(s) exported to Excel.`);
+  };
+
   return (
     <div>
       <PageHeader title="Medicines" subtitle="Store inventory — name, category ID, SKU, sale price, stock quantity and full detail for every medicine.">
+        <GhostBtn onClick={downloadPdf}>
+          <Icon name="receipt" className="h-4 w-4" /> Generate PDF
+        </GhostBtn>
+        <GhostBtn onClick={downloadExcel}>
+          <Icon name="chart" className="h-4 w-4" /> Generate Excel
+        </GhostBtn>
         <PrimaryBtn onClick={openAdd}>
           <Icon name="plus" className="h-4 w-4" /> Add Medicine
         </PrimaryBtn>
