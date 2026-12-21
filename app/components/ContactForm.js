@@ -19,20 +19,23 @@ const inputCls =
   "w-full rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-3.5 text-[15px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:bg-white focus:ring-4 focus:ring-teal-100";
 const labelCls = "mb-1.5 block text-sm font-bold text-slate-700";
 
-export default function ContactForm() {
+export default function ContactForm({ customer = null }) {
   const [type, setType] = useState("appointment");
   const [form, setForm] = useState({ name: "", phone: "", age: "", doctor: doctorsList[0], date: "", slot: slots[0], service: services[0], message: "" });
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [reference, setReference] = useState("");
+  const [sending, setSending] = useState(false);
+  const [sendErr, setSendErr] = useState("");
 
   const set = (k, v) => {
     setForm((f) => ({ ...f, [k]: v }));
     setErrors((e) => ({ ...e, [k]: undefined }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setSendErr("");
     const errs = {};
     if (!form.name.trim()) errs.name = "Please enter the patient's name.";
     if (!/^[+\d][\d\s-]{9,14}$/.test(form.phone.trim())) errs.phone = "Enter a valid phone number (10 digits).";
@@ -41,12 +44,50 @@ export default function ContactForm() {
     if (form.message.trim().length > 0 && form.message.trim().length < 10) errs.message = "Please add a little more detail (min. 10 characters).";
     setErrors(errs);
     if (Object.keys(errs).length) return;
-    setReference(`SC-${Math.floor(1000 + Math.random() * 9000)}`);
-    setSubmitted(true);
-    showSuccess(
-      "Request received!",
-      `Thank you, ${form.name.trim().split(" ")[0]}. We will call ${form.phone.trim()} shortly to confirm.`
-    );
+
+    if (!customer?.email) {
+      setSendErr("Please verify your email with OTP first, then send your message.");
+      return;
+    }
+
+    setSending(true);
+    try {
+      const subject = `${types.find((t) => t.id === type)?.label || "Enquiry"} — ${form.service}`;
+      const lines = [
+        form.message.trim() || "(No extra details)",
+        form.age ? `Age: ${form.age}` : "",
+        type === "appointment" ? `Doctor: ${form.doctor}` : "",
+        type === "appointment" && form.date ? `Preferred date: ${form.date} ${form.slot}` : "",
+        `Phone: ${form.phone.trim()}`,
+      ].filter(Boolean);
+      const res = await fetch("/api/send-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: customer.email,
+          phone: form.phone.trim(),
+          subject,
+          type,
+          message: lines.join("\n"),
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        setSendErr(data.error || "Could not send your message. Please try again.");
+        return;
+      }
+      setReference(`SC-${Math.floor(1000 + Math.random() * 9000)}`);
+      setSubmitted(true);
+      showSuccess(
+        "Request received!",
+        `Thank you, ${form.name.trim().split(" ")[0]}. We will call ${form.phone.trim()} shortly to confirm.`
+      );
+    } catch {
+      setSendErr("Could not reach the server. Please try again.");
+    } finally {
+      setSending(false);
+    }
   };
 
   if (submitted) {
@@ -175,12 +216,26 @@ export default function ContactForm() {
         <p className="mt-1.5 text-xs text-slate-400">For medicine orders, our pharmacist may ask for a prescription photo on call/WhatsApp.</p>
       </div>
 
+      {sendErr && (
+        <div className="mt-5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
+          {sendErr}
+        </div>
+      )}
       <button
         type="submit"
-        className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-teal-600 to-emerald-500 px-8 py-4 text-base font-extrabold text-white shadow-lg shadow-teal-600/25 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-teal-600/30"
+        disabled={sending}
+        className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-teal-600 to-emerald-500 px-8 py-4 text-base font-extrabold text-white shadow-lg shadow-teal-600/25 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-teal-600/30 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        <Icon name="calendar" className="h-5 w-5" />
-        {type === "appointment" ? "Request Appointment" : type === "medicine" ? "Send Medicine Request" : "Send Enquiry"}
+        {sending ? (
+          <>
+            <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white" /> Sending…
+          </>
+        ) : (
+          <>
+            <Icon name="calendar" className="h-5 w-5" />
+            {type === "appointment" ? "Request Appointment" : type === "medicine" ? "Send Medicine Request" : "Send Enquiry"}
+          </>
+        )}
       </button>
       <p className="mt-3 text-center text-[13px] text-slate-400">
         Prefer to talk? <a href="tel:+923001234567" className="font-bold text-teal-700 hover:underline">Call {`+92 300 1234567`}</a> — we&rsquo;re happy to book for you.

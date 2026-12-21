@@ -17,6 +17,7 @@ const nav = [
   { href: "/dashboard/sales", label: "Sales", icon: "bag" },
   { href: "/dashboard/purchases", label: "Purchases", icon: "chart" },
   { href: "/dashboard/patient-charges", label: "Patient Charges", icon: "receipt" },
+  { href: "/dashboard/messages", label: "Messages", icon: "mail" },
 ];
 
 export default function DashboardShell({ children }) {

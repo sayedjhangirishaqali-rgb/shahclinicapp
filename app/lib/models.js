@@ -137,6 +137,63 @@ const PatientChargeSchema = new Schema(
   { timestamps: true }
 );
 
+const CustomerPurchaseSchema = new Schema(
+  {
+    item: { type: String, required: true, trim: true },
+    qty: { type: Number, default: 1 },
+    price: { type: Number, default: 0 },
+    date: { type: String, default: "" },
+    note: { type: String, default: "" },
+    source: { type: String, default: "customer" },
+  },
+  { _id: true }
+);
+
+const CustomerAuthSchema = new Schema(
+  {
+    email: { type: String, required: true, lowercase: true, trim: true, unique: true },
+    name: { type: String, default: "" },
+    phone: { type: String, default: "" },
+    verified: { type: Boolean, default: false },
+    verifiedAt: { type: Date, default: null },
+    lastOtpSentAt: { type: Date, default: null },
+    // History of past purchases (customer-added or from sales invoices)
+    purchases: { type: [CustomerPurchaseSchema], default: [] },
+    // Interests / preferences for future purchases
+    interests: { type: [String], default: [] },
+    // Optional reminder notes for future purchase
+    futureNotes: { type: String, default: "" },
+  },
+  { timestamps: true }
+);
+
+const OtpCodeSchema = new Schema(
+  {
+    email: { type: String, required: true, lowercase: true, trim: true, index: true },
+    codeHash: { type: String, required: true },
+    expiresAt: { type: Date, required: true },
+    attempts: { type: Number, default: 0 },
+    used: { type: Boolean, default: false },
+  },
+  { timestamps: true }
+);
+
+const MessageSchema = new Schema(
+  {
+    name: { type: String, required: true, trim: true },
+    email: { type: String, required: true, lowercase: true, trim: true },
+    phone: { type: String, default: "" },
+    subject: { type: String, default: "General Enquiry" },
+    type: { type: String, default: "other" },
+    message: { type: String, required: true },
+    status: { type: String, enum: ["new", "replied"], default: "new" },
+    reply: { type: String, default: "" },
+    repliedAt: { type: Date, default: null },
+    emailSent: { type: Boolean, default: false },
+  },
+  { timestamps: true }
+);
+
 export const Category = mongoose.models.Category || mongoose.model("Category", CategorySchema);
 export const Medicine = mongoose.models.Medicine || mongoose.model("Medicine", MedicineSchema);
 export const Customer = mongoose.models.Customer || mongoose.model("Customer", CustomerSchema);
@@ -145,3 +202,6 @@ export const Patient = mongoose.models.Patient || mongoose.model("Patient", Pati
 export const Sale = mongoose.models.Sale || mongoose.model("Sale", SaleSchema);
 export const Purchase = mongoose.models.Purchase || mongoose.model("Purchase", PurchaseSchema);
 export const PatientCharge = mongoose.models.PatientCharge || mongoose.model("PatientCharge", PatientChargeSchema);
+export const CustomerAuth = mongoose.models.CustomerAuth || mongoose.model("CustomerAuth", CustomerAuthSchema);
+export const OtpCode = mongoose.models.OtpCode || mongoose.model("OtpCode", OtpCodeSchema);
+export const Message = mongoose.models.Message || mongoose.model("Message", MessageSchema);

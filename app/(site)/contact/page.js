@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import ContactForm from "../../components/ContactForm";
+import ContactBooker from "../../components/ContactBooker";
 import Icon from "../../components/Icons";
 import { clinicImages, site } from "../../components/site";
 
@@ -135,7 +135,7 @@ export default function Contact() {
       {/* Form + side info */}
       <section id="book" className="mx-auto max-w-7xl scroll-mt-32 px-4 py-14 sm:px-6 lg:py-20">
         <div className="grid items-start gap-8 lg:grid-cols-[1.15fr_1fr]">
-          <ContactForm />
+          <ContactBooker />
 
           <div className="space-y-6">
             {/* Departments */}
